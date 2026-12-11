@@ -250,16 +250,12 @@ export function StartedLiveTranscription({
   const viewLocaleSelectorVisible = isTranslationEnabled(provider) && otherLocales.length > 0;
 
   const showUnsupportedHint = isWebSpeech(provider) && !hasSpeechRecognitionSupport();
-  const [unsupportedHintClosed, setUnsupportedHintClosed] = useState(false);
 
   return (
     <Styled.Container>
       <ScrollablePanel>
-        {showUnsupportedHint && !unsupportedHintClosed && (
-          <BBBHint
-            label={intl.formatMessage(intlMessages.unsupportedHintLabel)}
-            onRequestClose={() => setUnsupportedHintClosed(true)}
-          />
+        {showUnsupportedHint && (
+          <BBBHint label={intl.formatMessage(intlMessages.unsupportedHintLabel)} />
         )}
 
         <Styled.HeaderToolbar>

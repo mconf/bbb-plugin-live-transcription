@@ -208,7 +208,7 @@ export function LiveTranscriptionPanel({
         {isWebSpeech(provider) && unsupportedWebspeechUsers.length > 0 && (
           <BBBHint
             label={intl.formatMessage(intlMessages.unsupportedUsersHintLabel)}
-            onRequestClose={() => {}}
+            hideCloseButton
           >
             <Styled.UnsupportedUsersList>
               {unsupportedWebspeechUsers.map((user) => (

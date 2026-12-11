@@ -2,7 +2,7 @@ import {
   colorNeutral2,
   colorNeutral4,
   colorGray,
-  colorTextLight,
+  colorTextSecondary,
   colorTextDefault,
   colorWhite,
   colorHoverDark,
@@ -31,7 +31,7 @@ export const colorHeading = `var(--color-heading, ${colorGrayDark})`;
 export {
   colorWhite,
   colorTextDefault,
-  colorTextLight,
+  colorTextSecondary,
   colorGray,
   colorNeutral2,
   colorNeutral4,

@@ -203,6 +203,7 @@ function TranscriptionVisualizer({
             <Styled.LiveIndicator
               label={intl.formatMessage(intlMessages.liveIndicatorLabel)}
               icon={<IconSVG width={16} height={16} />}
+              hideCloseButton
             />
           )}
           <Styled.ScrollAreaContainer>

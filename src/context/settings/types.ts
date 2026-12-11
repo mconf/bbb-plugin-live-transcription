@@ -14,6 +14,8 @@ export interface ClientSettings extends MeetingClientSettings {
       audioCaptions?: {
         provider?: string;
         enabled?: boolean;
+        mobile?: boolean;
+        speechProcessing?: string;
         language?: {
           available?: string[];
         };

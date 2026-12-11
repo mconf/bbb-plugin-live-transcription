@@ -8,7 +8,7 @@
 
 ![Demo](public/assets/demo.gif)
 
-This plugin provides a panel to the client where the live transcription is visible. Users joining via supported browsers (Google Chrome currently) can opt in to have their browser provide transcription as they speak.
+This plugin provides a panel to the client where the live transcription is visible. Users whose browser the BigBlueButton client can transcribe with the Web Speech API can opt in to have their browser provide transcription as they speak. The plugin applies the same rules as the client: on mobile devices only when `public.app.audioCaptions.mobile` is enabled, and, with `public.app.audioCaptions.speechProcessing: local`, only in browsers with on-device speech recognition.
 
 ## Plugin Versioning
 

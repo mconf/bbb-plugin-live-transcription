@@ -11,6 +11,12 @@ import {
   colorGrayLight,
 } from '../../styles-contants';
 
+export const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+`;
+
 export const Content = styled.div`
   display: flex;
   flex-direction: column;
@@ -23,6 +29,10 @@ export const Content = styled.div`
 
 export const IllustrationWrapper = styled.div`
   margin-bottom: ${space6};
+`;
+
+export const HintWrapper = styled.div`
+  padding: 0 ${space6} ${space6};
 `;
 
 export const Footer = styled.div`

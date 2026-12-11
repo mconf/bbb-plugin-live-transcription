@@ -41,6 +41,7 @@ import { useLiveTranscriptionStore } from '../../context';
 import { useEnabledLocales, useSpeechProvider } from '../../context/settings/context';
 import TranscriptionVisualizer from '../transcription-visualizer/component';
 import { ScrollablePanel } from '../scrollable-panel/component';
+import { SessionControls } from '../session-controls/component';
 import { settingsPanelMaxHeight } from '../../styles-contants';
 
 interface LiveTranscriptionPanelProps {
@@ -398,6 +399,7 @@ export function StartedLiveTranscription({
           </Styled.LocalePanel>
         ))}
       </ScrollablePanel>
+      {isMod && <SessionControls pluginApi={pluginApi} intl={intl} />}
     </Styled.Container>
   );
 }

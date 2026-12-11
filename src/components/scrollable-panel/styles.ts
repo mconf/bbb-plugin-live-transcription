@@ -1,16 +1,20 @@
 import styled from 'styled-components';
 
-// BBBScrollArea takes no className, so its scroll element gets the panel's height from here.
+// Takes what the fixed footer leaves of the panel's height; `min-height: 0` lets it shrink below
+// its content so the scroll area scrolls. BBBScrollArea takes no className, hence `& > *`.
 export const Region = styled.div`
-  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 
   & > * {
-    height: 100%;
-    box-sizing: border-box;
+    flex: 1;
+    min-height: 0;
   }
 `;
 
-// Fills the panel when the content is short, so children can still push a footer to the bottom.
+// Fills the region when the content is short, so children can still grow into the free space.
 export const Body = styled.div`
   display: flex;
   flex-direction: column;

@@ -181,7 +181,7 @@ export const SessionControlsRow = styled.div`
   flex-direction: row;
   flex-shrink: 0;
   gap: ${space2};
-  padding: ${space1};
+  padding: 0 ${space6} ${space6};
 
   & > * {
     flex: 1;

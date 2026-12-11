@@ -182,54 +182,58 @@ export function LiveTranscriptionPanel({
   }
 
   return (
-    <ScrollablePanel>
-      <Styled.Content>
-        <div>
-          <Styled.IllustrationWrapper>
-            { panelImageUrl ? <img src={panelImageUrl} alt="Panel Illustration" /> : <IllustrationSVG /> }
-          </Styled.IllustrationWrapper>
+    <Styled.Container>
+      <ScrollablePanel>
+        <Styled.Content>
+          <div>
+            <Styled.IllustrationWrapper>
+              { panelImageUrl ? <img src={panelImageUrl} alt="Panel Illustration" /> : <IllustrationSVG /> }
+            </Styled.IllustrationWrapper>
 
-          <BBBTypography variant="header">
-            {intl.formatMessage(intlMessages.title)}
-          </BBBTypography>
-        </div>
+            <BBBTypography variant="header">
+              {intl.formatMessage(intlMessages.title)}
+            </BBBTypography>
+          </div>
 
-        <Styled.PanelDescription variant="text2">
-          {intl.formatMessage(intlMessages.description, {
-            termsLink: (chunks: React.ReactNode) => (
-              <ExternalLink href={termsOfUseUrl}>{chunks}</ExternalLink>
-            ),
-            privacyLink: (chunks: React.ReactNode) => (
-              <ExternalLink href={privacyPolicyUrl}>{chunks}</ExternalLink>
-            ),
-          })}
-        </Styled.PanelDescription>
-      </Styled.Content>
+          <Styled.PanelDescription variant="text2">
+            {intl.formatMessage(intlMessages.description, {
+              termsLink: (chunks: React.ReactNode) => (
+                <ExternalLink href={termsOfUseUrl}>{chunks}</ExternalLink>
+              ),
+              privacyLink: (chunks: React.ReactNode) => (
+                <ExternalLink href={privacyPolicyUrl}>{chunks}</ExternalLink>
+              ),
+            })}
+          </Styled.PanelDescription>
+        </Styled.Content>
+        {isWebSpeech(provider) && unsupportedWebspeechUsers.length > 0 && (
+          <Styled.HintWrapper>
+            <BBBHint
+              label={intl.formatMessage(intlMessages.unsupportedUsersHintLabel)}
+              hideCloseButton
+            >
+              <BBBScrollArea
+                maxHeight={unsupportedUsersListMaxHeight}
+                fadeColor={colorBackgroundLight}
+                paddingTop={space3}
+                paddingBottom={space3}
+              >
+                <Styled.UnsupportedUsersList>
+                  {unsupportedWebspeechUsers.map((user) => (
+                    <Styled.UnsupportedUserItem key={user.userId}>
+                      {user.name || user.userId}
+                    </Styled.UnsupportedUserItem>
+                  ))}
+                </Styled.UnsupportedUsersList>
+              </BBBScrollArea>
+            </BBBHint>
+          </Styled.HintWrapper>
+        )}
+      </ScrollablePanel>
 
       <BBBDivider />
 
       <Styled.Footer>
-        {isWebSpeech(provider) && unsupportedWebspeechUsers.length > 0 && (
-          <BBBHint
-            label={intl.formatMessage(intlMessages.unsupportedUsersHintLabel)}
-            hideCloseButton
-          >
-            <BBBScrollArea
-              maxHeight={unsupportedUsersListMaxHeight}
-              fadeColor={colorBackgroundLight}
-              paddingTop={space3}
-              paddingBottom={space3}
-            >
-              <Styled.UnsupportedUsersList>
-                {unsupportedWebspeechUsers.map((user) => (
-                  <Styled.UnsupportedUserItem key={user.userId}>
-                    {user.name || user.userId}
-                  </Styled.UnsupportedUserItem>
-                ))}
-              </Styled.UnsupportedUsersList>
-            </BBBScrollArea>
-          </BBBHint>
-        )}
         {enabledLocales && enabledLocales.length > 0 && (
           <BBBSelect
             id="transcription-locale-select"
@@ -262,6 +266,6 @@ export function LiveTranscriptionPanel({
           )}
         />
       </Styled.Footer>
-    </ScrollablePanel>
+    </Styled.Container>
   );
 }

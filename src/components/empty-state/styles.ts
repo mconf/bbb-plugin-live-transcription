@@ -5,7 +5,7 @@ export const Container = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${space2};
-  height: 100%;
+  flex: 1;
   padding: ${space6};
   text-align: center;
 `;

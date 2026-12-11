@@ -10,6 +10,7 @@ import {
   fontSizeSmMd,
   colorTextDefault,
   colorPrimary,
+  captionsMinHeight,
 } from '../../styles-contants';
 
 export const Container = styled.div`
@@ -87,10 +88,12 @@ export const Timestamp = styled.span<{ $hidden?: boolean }>`
   visibility: ${({ $hidden }) => ($hidden ? 'hidden' : 'visible')};
 `;
 
+// A fixed basis instead of a content-sized one keeps a long caption history from
+// stretching the panel, while still giving the list a usable height on short screens.
 export const ScrollAreaContainer = styled.div`
   position: relative;
-  flex: 1;
-  min-height: 0;
+  flex: 1 1 auto;
+  height: ${captionsMinHeight};
   display: flex;
   flex-direction: column;
 `;
@@ -150,7 +153,6 @@ export const LocalePanel = styled.div<{ $active: boolean }>`
   display: ${({ $active }) => ($active ? 'flex' : 'none')};
   flex-direction: column;
   flex: 1;
-  min-height: 0;
 `;
 
 export const SelectorsRow = styled.div`

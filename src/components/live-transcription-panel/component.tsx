@@ -17,6 +17,7 @@ import { DataChannelTypes, PluginApi } from 'bigbluebutton-html-plugin-sdk';
 import * as Styled from './styles';
 import { DataChannelResponse } from '../types';
 import { StartedLiveTranscription } from '../started-live-transcription/component';
+import { ScrollablePanel } from '../scrollable-panel/component';
 import { getLocaleName, isGladia, isWebSpeech } from '../../service';
 import { useLiveTranscriptionStore } from '../../context';
 import {
@@ -178,7 +179,7 @@ export function LiveTranscriptionPanel({
   }
 
   return (
-    <Styled.Container>
+    <ScrollablePanel>
       <Styled.Content>
         <div>
           <Styled.IllustrationWrapper>
@@ -251,6 +252,6 @@ export function LiveTranscriptionPanel({
           )}
         />
       </Styled.Footer>
-    </Styled.Container>
+    </ScrollablePanel>
   );
 }

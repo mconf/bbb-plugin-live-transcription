@@ -15,7 +15,7 @@ import { MenuItem } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material/Select';
 import {
   BBButton, BBBToggle, BBBAccordion, BBBSelect, BBBHint,
-  BBBDivider,
+  BBBDivider, BBBScrollArea, colorWhite,
 } from '@bigbluebutton/bbb-ui-components-react';
 import * as Styled from './styles';
 import { CaptionActiveLocaleGraphqlResponse, SetSpeechLocaleMutation, CaptionLocaleGraphqlResponse } from '../types';
@@ -41,6 +41,7 @@ import { useLiveTranscriptionStore } from '../../context';
 import { useEnabledLocales, useSpeechProvider } from '../../context/settings/context';
 import TranscriptionVisualizer from '../transcription-visualizer/component';
 import { ScrollablePanel } from '../scrollable-panel/component';
+import { settingsPanelMaxHeight } from '../../styles-contants';
 
 interface LiveTranscriptionPanelProps {
   pluginApi: NonNullable<PluginApi>;
@@ -308,67 +309,69 @@ export function StartedLiveTranscription({
             <BBBAccordion
               title={intl.formatMessage(intlMessages.transcriptionSettingsLabel)}
             >
-              <Styled.SettingsPanel>
-                {/* This empty div is here to make the gap apply a margin to the top of the first
-                  row, since gap only applies between rows. */}
-                <div />
-                <Styled.HeaderToolbarRow>
-                  <BBBToggle
-                    helperText={intl.formatMessage(intlMessages.showCaptionsToggleLabel)}
-                    checked={isViewCaptionsOverTheMediaEnabled}
-                    onChange={(_, checked) => setDisplayCaptionsLocale(checked ? viewLocale : '')}
-                  />
-                </Styled.HeaderToolbarRow>
-                <Styled.SelectorsRow>
-                  {showSpokenLocaleSelector && (
-                    <BBBSelect
-                      id="spoken-locale-select"
-                      value={spokenLocale}
-                      title={intl.formatMessage(intlMessages.spokenLocaleSelectorLabel)}
-                      onChange={handleChangeSpokenLocale}
-                      fullWidth
-                    >
-                      {isGladia(provider)
-                        && (
-                        <MenuItem key="auto" value="auto">
-                          {intl.formatMessage(intlMessages.autoDetectLocale)}
+              <BBBScrollArea maxHeight={settingsPanelMaxHeight} fadeColor={colorWhite}>
+                <Styled.SettingsPanel>
+                  {/* This empty div is here to make the gap apply a margin to the top of the first
+                    row, since gap only applies between rows. */}
+                  <div />
+                  <Styled.HeaderToolbarRow>
+                    <BBBToggle
+                      helperText={intl.formatMessage(intlMessages.showCaptionsToggleLabel)}
+                      checked={isViewCaptionsOverTheMediaEnabled}
+                      onChange={(_, checked) => setDisplayCaptionsLocale(checked ? viewLocale : '')}
+                    />
+                  </Styled.HeaderToolbarRow>
+                  <Styled.SelectorsRow>
+                    {showSpokenLocaleSelector && (
+                      <BBBSelect
+                        id="spoken-locale-select"
+                        value={spokenLocale}
+                        title={intl.formatMessage(intlMessages.spokenLocaleSelectorLabel)}
+                        onChange={handleChangeSpokenLocale}
+                        fullWidth
+                      >
+                        {isGladia(provider)
+                          && (
+                          <MenuItem key="auto" value="auto">
+                            {intl.formatMessage(intlMessages.autoDetectLocale)}
+                          </MenuItem>
+                          )}
+                        {enabledLocales.map((l) => (
+                          <MenuItem key={l} value={l}>
+                            {getLocaleName(l)}
+                          </MenuItem>
+                        ))}
+                      </BBBSelect>
+                    )}
+                    {viewLocaleSelectorVisible && (
+                      <BBBSelect
+                        id="view-locale-select"
+                        value={viewLocale}
+                        title={intl.formatMessage(intlMessages.viewLocaleSelectorLabel)}
+                        onChange={(e) => {
+                          setViewLocale(e.target.value as string);
+                          setViewLocaleManuallySet(true);
+                          if (!isTranslationEnabled(provider)) {
+                            // When translation is not enabled, lock the spoken locale to
+                            // the view locale to avoid confusion.
+                            setSpokenLocale(e.target.value as string);
+                          }
+                        }}
+                        fullWidth
+                      >
+                        <MenuItem key={locale} value={locale}>
+                          {getLocaleName(locale)}
                         </MenuItem>
-                        )}
-                      {enabledLocales.map((l) => (
-                        <MenuItem key={l} value={l}>
-                          {getLocaleName(l)}
-                        </MenuItem>
-                      ))}
-                    </BBBSelect>
-                  )}
-                  {viewLocaleSelectorVisible && (
-                    <BBBSelect
-                      id="view-locale-select"
-                      value={viewLocale}
-                      title={intl.formatMessage(intlMessages.viewLocaleSelectorLabel)}
-                      onChange={(e) => {
-                        setViewLocale(e.target.value as string);
-                        setViewLocaleManuallySet(true);
-                        if (!isTranslationEnabled(provider)) {
-                          // When translation is not enabled, lock the spoken locale to
-                          // the view locale to avoid confusion.
-                          setSpokenLocale(e.target.value as string);
-                        }
-                      }}
-                      fullWidth
-                    >
-                      <MenuItem key={locale} value={locale}>
-                        {getLocaleName(locale)}
-                      </MenuItem>
-                      {otherLocales.map((l) => (
-                        <MenuItem key={l} value={l}>
-                          {getLocaleName(l)}
-                        </MenuItem>
-                      ))}
-                    </BBBSelect>
-                  )}
-                </Styled.SelectorsRow>
-              </Styled.SettingsPanel>
+                        {otherLocales.map((l) => (
+                          <MenuItem key={l} value={l}>
+                            {getLocaleName(l)}
+                          </MenuItem>
+                        ))}
+                      </BBBSelect>
+                    )}
+                  </Styled.SelectorsRow>
+                </Styled.SettingsPanel>
+              </BBBScrollArea>
             </BBBAccordion>
           </Styled.AccordionRow>
         </Styled.HeaderToolbar>

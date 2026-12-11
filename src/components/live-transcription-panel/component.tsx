@@ -12,6 +12,8 @@ import {
   BBBTypography,
   BBBHint,
   BBBDivider,
+  BBBScrollArea,
+  colorBackgroundLight,
 } from '@bigbluebutton/bbb-ui-components-react';
 import { DataChannelTypes, PluginApi } from 'bigbluebutton-html-plugin-sdk';
 import * as Styled from './styles';
@@ -30,6 +32,7 @@ import {
 import {
   LIVE_TRANSCRIPTION_DATA_CHANNEL_NAME, TRANSCRIPTION_SESSION_STATE, pluginLogger,
 } from '../../index';
+import { space3, unsupportedUsersListMaxHeight } from '../../styles-contants';
 
 function IllustrationSVG(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -211,13 +214,20 @@ export function LiveTranscriptionPanel({
             label={intl.formatMessage(intlMessages.unsupportedUsersHintLabel)}
             hideCloseButton
           >
-            <Styled.UnsupportedUsersList>
-              {unsupportedWebspeechUsers.map((user) => (
-                <Styled.UnsupportedUserItem key={user.userId}>
-                  {user.name || user.userId}
-                </Styled.UnsupportedUserItem>
-              ))}
-            </Styled.UnsupportedUsersList>
+            <BBBScrollArea
+              maxHeight={unsupportedUsersListMaxHeight}
+              fadeColor={colorBackgroundLight}
+              paddingTop={space3}
+              paddingBottom={space3}
+            >
+              <Styled.UnsupportedUsersList>
+                {unsupportedWebspeechUsers.map((user) => (
+                  <Styled.UnsupportedUserItem key={user.userId}>
+                    {user.name || user.userId}
+                  </Styled.UnsupportedUserItem>
+                ))}
+              </Styled.UnsupportedUsersList>
+            </BBBScrollArea>
           </BBBHint>
         )}
         {enabledLocales && enabledLocales.length > 0 && (

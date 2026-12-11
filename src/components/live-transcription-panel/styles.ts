@@ -37,27 +37,6 @@ export const UnsupportedUsersList = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${space3};
-  max-height: 240px;
-  overflow-y: auto;
-  padding: ${space3} 0;
-
-  /* Scrollbar styling */
-  &::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.15);
-    border-radius: 3px;
-
-    &:hover {
-      background-color: rgba(0, 0, 0, 0.25);
-    }
-  }
 `;
 
 export const UnsupportedUserItem = styled.div`

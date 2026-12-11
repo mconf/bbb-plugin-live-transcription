@@ -31,6 +31,10 @@ export const IllustrationWrapper = styled.div`
   margin-bottom: ${space6};
 `;
 
+export const HintWrapper = styled.div`
+  padding: 0 ${space6} ${space6};
+`;
+
 export const Footer = styled.div`
   display: flex;
   flex-direction: column;
@@ -43,27 +47,6 @@ export const UnsupportedUsersList = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${space3};
-  max-height: 240px;
-  overflow-y: auto;
-  padding: ${space3} 0;
-
-  /* Scrollbar styling */
-  &::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.15);
-    border-radius: 3px;
-
-    &:hover {
-      background-color: rgba(0, 0, 0, 0.25);
-    }
-  }
 `;
 
 export const UnsupportedUserItem = styled.div`

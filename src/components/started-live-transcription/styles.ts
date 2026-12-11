@@ -10,6 +10,7 @@ import {
   fontSizeSmMd,
   colorTextDefault,
   colorPrimary,
+  captionsMinHeight,
 } from '../../styles-contants';
 
 export const Container = styled.div`
@@ -27,6 +28,8 @@ export const ScrollAreaSpacer = styled.div`
   flex: 1;
 `;
 
+// Not BBBScrollArea: it takes no ref or onScroll, which the auto-scroll to the newest caption
+// needs, nor a className to lay the list out bottom-up.
 export const ScrollArea = styled.div`
   overflow-y: auto;
   flex: 1;
@@ -87,10 +90,12 @@ export const Timestamp = styled.span<{ $hidden?: boolean }>`
   visibility: ${({ $hidden }) => ($hidden ? 'hidden' : 'visible')};
 `;
 
+// A fixed basis instead of a content-sized one keeps a long caption history from
+// stretching the panel, while still giving the list a usable height on short screens.
 export const ScrollAreaContainer = styled.div`
   position: relative;
-  flex: 1;
-  min-height: 0;
+  flex: 1 1 auto;
+  height: ${captionsMinHeight};
   display: flex;
   flex-direction: column;
 `;
@@ -150,7 +155,6 @@ export const LocalePanel = styled.div<{ $active: boolean }>`
   display: ${({ $active }) => ($active ? 'flex' : 'none')};
   flex-direction: column;
   flex: 1;
-  min-height: 0;
 `;
 
 export const SelectorsRow = styled.div`
@@ -170,8 +174,6 @@ export const SettingsPanel = styled.div`
   gap: 1rem;
   margin: 0 .6rem 0;
   padding-bottom: .5rem;
-  max-height: 55vh;
-  overflow-y: auto;
 `;
 
 export const SessionControlsRow = styled.div`
@@ -179,7 +181,7 @@ export const SessionControlsRow = styled.div`
   flex-direction: row;
   flex-shrink: 0;
   gap: ${space2};
-  padding: ${space1};
+  padding: 0 ${space6} ${space6};
 
   & > * {
     flex: 1;

@@ -2,7 +2,7 @@ import {
   colorNeutral2,
   colorNeutral4,
   colorGray,
-  colorTextLight,
+  colorTextSecondary,
   colorTextDefault,
   colorWhite,
   colorHoverDark,
@@ -20,6 +20,9 @@ export const space6 = '1.5rem'; // aprox 24px
 export const space7 = '1.75rem'; // aprox 28px
 export const space8 = '2rem'; // aprox 32px
 export const space12 = '3rem'; // aprox 48px
+export const captionsMinHeight = '8rem'; // aprox 128px
+export const unsupportedUsersListMaxHeight = '15rem'; // aprox 240px
+export const settingsPanelMaxHeight = '55vh';
 export const colorPrimary = 'var(--color-primary, #0F70D7)';
 export const colorGrayDark = 'var(--color-gray-dark, #06172A)';
 export const colorGrayLight = 'var(--color-gray-light, #8B9AA8)';
@@ -31,7 +34,7 @@ export const colorHeading = `var(--color-heading, ${colorGrayDark})`;
 export {
   colorWhite,
   colorTextDefault,
-  colorTextLight,
+  colorTextSecondary,
   colorGray,
   colorNeutral2,
   colorNeutral4,

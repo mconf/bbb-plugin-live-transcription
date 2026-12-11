@@ -15,7 +15,7 @@ import { MenuItem } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material/Select';
 import {
   BBButton, BBBToggle, BBBAccordion, BBBSelect, BBBHint,
-  BBBDivider,
+  BBBDivider, BBBScrollArea, colorWhite,
 } from '@bigbluebutton/bbb-ui-components-react';
 import * as Styled from './styles';
 import { CaptionActiveLocaleGraphqlResponse, SetSpeechLocaleMutation, CaptionLocaleGraphqlResponse } from '../types';
@@ -40,6 +40,9 @@ import { pluginLogger } from '../../index';
 import { useLiveTranscriptionStore } from '../../context';
 import { useEnabledLocales, useSpeechProvider } from '../../context/settings/context';
 import TranscriptionVisualizer from '../transcription-visualizer/component';
+import { ScrollablePanel } from '../scrollable-panel/component';
+import { SessionControls } from '../session-controls/component';
+import { settingsPanelMaxHeight } from '../../styles-contants';
 
 interface LiveTranscriptionPanelProps {
   pluginApi: NonNullable<PluginApi>;
@@ -248,154 +251,155 @@ export function StartedLiveTranscription({
   const viewLocaleSelectorVisible = isTranslationEnabled(provider) && otherLocales.length > 0;
 
   const showUnsupportedHint = isWebSpeech(provider) && !hasSpeechRecognitionSupport();
-  const [unsupportedHintClosed, setUnsupportedHintClosed] = useState(false);
 
   return (
     <Styled.Container>
-      {showUnsupportedHint && !unsupportedHintClosed && (
-        <BBBHint
-          label={intl.formatMessage(intlMessages.unsupportedHintLabel)}
-          onRequestClose={() => setUnsupportedHintClosed(true)}
-        />
-      )}
-
-      <Styled.HeaderToolbar>
-        {isMod && (
-          <Styled.HeaderToolbarRow>
-            <BBButton
-              label={intl.formatMessage(intlMessages.clearButtonlabel)}
-              iconStart={<MDHistoryIcon style={{ fontSize: '0.85rem' }} />}
-              onClick={handleClearCaptions}
-              size="sm"
-              variant="tertiary"
-              showFeedback
-              feedbackContent={(
-                <>
-                  <MDCheckCircleOutlineIcon style={{ fontSize: '0.85rem' }} />
-                  {intl.formatMessage(intlMessages.clearedFeedbackLabel)}
-                </>
-              )}
-            />
-            <BBButton
-              label={intl.formatMessage(intlMessages.copyButtonLabel)}
-              iconStart={<MDContentCopyIcon style={{ fontSize: '0.85rem' }} />}
-              size="sm"
-              variant="tertiary"
-              onClick={handleCopyCaptions}
-              showFeedback
-              feedbackContent={(
-                <>
-                  <MDCheckCircleOutlineIcon style={{ fontSize: '0.85rem' }} />
-                  {intl.formatMessage(intlMessages.copiedFeedbackLabel)}
-                </>
-              )}
-            />
-            <BBButton
-              label={intl.formatMessage(floatingOpen
-                ? intlMessages.floatButtonClose : intlMessages.floatButtonOpen)}
-              iconStart={floatingOpen
-                ? <MdOpenInNewOffIcon style={{ fontSize: '0.85rem' }} />
-                : <MDOpenInNewIcon style={{ fontSize: '0.85rem' }} />}
-              size="sm"
-              variant="tertiary"
-              onClick={() => setFloatingOpen((prev) => !prev)}
-            />
-          </Styled.HeaderToolbarRow>
+      <ScrollablePanel>
+        {showUnsupportedHint && (
+          <BBBHint label={intl.formatMessage(intlMessages.unsupportedHintLabel)} />
         )}
-        <Styled.AccordionRow>
-          <BBBAccordion
-            title={intl.formatMessage(intlMessages.transcriptionSettingsLabel)}
-          >
-            <Styled.SettingsPanel>
-              {/* This empty div is here to make the gap apply a margin to the top of the first
-                row, since gap only applies between rows. */}
-              <div />
-              <Styled.HeaderToolbarRow>
-                <BBBToggle
-                  helperText={intl.formatMessage(intlMessages.showCaptionsToggleLabel)}
-                  checked={isViewCaptionsOverTheMediaEnabled}
-                  onChange={(_, checked) => setDisplayCaptionsLocale(checked ? viewLocale : '')}
-                />
-              </Styled.HeaderToolbarRow>
-              <Styled.SelectorsRow>
-                {showSpokenLocaleSelector && (
-                  <BBBSelect
-                    id="spoken-locale-select"
-                    value={spokenLocale}
-                    title={intl.formatMessage(intlMessages.spokenLocaleSelectorLabel)}
-                    onChange={handleChangeSpokenLocale}
-                    fullWidth
-                  >
-                    {isGladia(provider)
-                      && (
-                      <MenuItem key="auto" value="auto">
-                        {intl.formatMessage(intlMessages.autoDetectLocale)}
-                      </MenuItem>
-                      )}
-                    {enabledLocales.map((l) => (
-                      <MenuItem key={l} value={l}>
-                        {getLocaleName(l)}
-                      </MenuItem>
-                    ))}
-                  </BBBSelect>
+
+        <Styled.HeaderToolbar>
+          {isMod && (
+            <Styled.HeaderToolbarRow>
+              <BBButton
+                label={intl.formatMessage(intlMessages.clearButtonlabel)}
+                iconStart={<MDHistoryIcon style={{ fontSize: '0.85rem' }} />}
+                onClick={handleClearCaptions}
+                size="sm"
+                variant="tertiary"
+                showFeedback
+                feedbackContent={(
+                  <>
+                    <MDCheckCircleOutlineIcon style={{ fontSize: '0.85rem' }} />
+                    {intl.formatMessage(intlMessages.clearedFeedbackLabel)}
+                  </>
                 )}
-                {viewLocaleSelectorVisible && (
-                  <BBBSelect
-                    id="view-locale-select"
-                    value={viewLocale}
-                    title={intl.formatMessage(intlMessages.viewLocaleSelectorLabel)}
-                    onChange={(e) => {
-                      setViewLocale(e.target.value as string);
-                      setViewLocaleManuallySet(true);
-                      if (!isTranslationEnabled(provider)) {
-                        // When translation is not enabled, lock the spoken locale to
-                        // the view locale to avoid confusion.
-                        setSpokenLocale(e.target.value as string);
-                      }
-                    }}
-                    fullWidth
-                  >
-                    <MenuItem key={locale} value={locale}>
-                      {getLocaleName(locale)}
-                    </MenuItem>
-                    {otherLocales.map((l) => (
-                      <MenuItem key={l} value={l}>
-                        {getLocaleName(l)}
-                      </MenuItem>
-                    ))}
-                  </BBBSelect>
+              />
+              <BBButton
+                label={intl.formatMessage(intlMessages.copyButtonLabel)}
+                iconStart={<MDContentCopyIcon style={{ fontSize: '0.85rem' }} />}
+                size="sm"
+                variant="tertiary"
+                onClick={handleCopyCaptions}
+                showFeedback
+                feedbackContent={(
+                  <>
+                    <MDCheckCircleOutlineIcon style={{ fontSize: '0.85rem' }} />
+                    {intl.formatMessage(intlMessages.copiedFeedbackLabel)}
+                  </>
                 )}
-              </Styled.SelectorsRow>
-            </Styled.SettingsPanel>
-          </BBBAccordion>
-        </Styled.AccordionRow>
-      </Styled.HeaderToolbar>
-      <BBBDivider />
-      {floatingOpen && (
-        <FloatingCaptionsWindow
-          captions={activeFloatingEntries}
-          locale={locale}
-          intl={intl}
-          fontSettings={fontSettings}
-          onFontSettingsChange={setFontSettings}
-          splitSettings={splitSettings}
-          onSplitSettingsChange={setSplitSettings}
-          onClose={() => setFloatingOpen(false)}
-        />
-      )}
-      {seenViewLocales.map((loc) => (
-        <Styled.LocalePanel key={loc} $active={loc === viewLocale}>
-          <TranscriptionVisualizer
-            pluginApi={pluginApi}
-            viewLocale={loc}
-            loadSince={loadSince}
+              />
+              <BBButton
+                label={intl.formatMessage(floatingOpen
+                  ? intlMessages.floatButtonClose : intlMessages.floatButtonOpen)}
+                iconStart={floatingOpen
+                  ? <MdOpenInNewOffIcon style={{ fontSize: '0.85rem' }} />
+                  : <MDOpenInNewIcon style={{ fontSize: '0.85rem' }} />}
+                size="sm"
+                variant="tertiary"
+                onClick={() => setFloatingOpen((prev) => !prev)}
+              />
+            </Styled.HeaderToolbarRow>
+          )}
+          <Styled.AccordionRow>
+            <BBBAccordion
+              title={intl.formatMessage(intlMessages.transcriptionSettingsLabel)}
+            >
+              <BBBScrollArea maxHeight={settingsPanelMaxHeight} fadeColor={colorWhite}>
+                <Styled.SettingsPanel>
+                  {/* This empty div is here to make the gap apply a margin to the top of the first
+                    row, since gap only applies between rows. */}
+                  <div />
+                  <Styled.HeaderToolbarRow>
+                    <BBBToggle
+                      helperText={intl.formatMessage(intlMessages.showCaptionsToggleLabel)}
+                      checked={isViewCaptionsOverTheMediaEnabled}
+                      onChange={(_, checked) => setDisplayCaptionsLocale(checked ? viewLocale : '')}
+                    />
+                  </Styled.HeaderToolbarRow>
+                  <Styled.SelectorsRow>
+                    {showSpokenLocaleSelector && (
+                      <BBBSelect
+                        id="spoken-locale-select"
+                        value={spokenLocale}
+                        title={intl.formatMessage(intlMessages.spokenLocaleSelectorLabel)}
+                        onChange={handleChangeSpokenLocale}
+                        fullWidth
+                      >
+                        {isGladia(provider)
+                          && (
+                          <MenuItem key="auto" value="auto">
+                            {intl.formatMessage(intlMessages.autoDetectLocale)}
+                          </MenuItem>
+                          )}
+                        {enabledLocales.map((l) => (
+                          <MenuItem key={l} value={l}>
+                            {getLocaleName(l)}
+                          </MenuItem>
+                        ))}
+                      </BBBSelect>
+                    )}
+                    {viewLocaleSelectorVisible && (
+                      <BBBSelect
+                        id="view-locale-select"
+                        value={viewLocale}
+                        title={intl.formatMessage(intlMessages.viewLocaleSelectorLabel)}
+                        onChange={(e) => {
+                          setViewLocale(e.target.value as string);
+                          setViewLocaleManuallySet(true);
+                          if (!isTranslationEnabled(provider)) {
+                            // When translation is not enabled, lock the spoken locale to
+                            // the view locale to avoid confusion.
+                            setSpokenLocale(e.target.value as string);
+                          }
+                        }}
+                        fullWidth
+                      >
+                        <MenuItem key={locale} value={locale}>
+                          {getLocaleName(locale)}
+                        </MenuItem>
+                        {otherLocales.map((l) => (
+                          <MenuItem key={l} value={l}>
+                            {getLocaleName(l)}
+                          </MenuItem>
+                        ))}
+                      </BBBSelect>
+                    )}
+                  </Styled.SelectorsRow>
+                </Styled.SettingsPanel>
+              </BBBScrollArea>
+            </BBBAccordion>
+          </Styled.AccordionRow>
+        </Styled.HeaderToolbar>
+        <BBBDivider />
+        {floatingOpen && (
+          <FloatingCaptionsWindow
+            captions={activeFloatingEntries}
+            locale={locale}
             intl={intl}
-            captionsTextRef={captionsTextRef}
-            isActive={loc === viewLocale}
-            onLiveCaptionsChange={setActiveFloatingEntries}
+            fontSettings={fontSettings}
+            onFontSettingsChange={setFontSettings}
+            splitSettings={splitSettings}
+            onSplitSettingsChange={setSplitSettings}
+            onClose={() => setFloatingOpen(false)}
           />
-        </Styled.LocalePanel>
-      ))}
+        )}
+        {seenViewLocales.map((loc) => (
+          <Styled.LocalePanel key={loc} $active={loc === viewLocale}>
+            <TranscriptionVisualizer
+              pluginApi={pluginApi}
+              viewLocale={loc}
+              loadSince={loadSince}
+              intl={intl}
+              captionsTextRef={captionsTextRef}
+              isActive={loc === viewLocale}
+              onLiveCaptionsChange={setActiveFloatingEntries}
+            />
+          </Styled.LocalePanel>
+        ))}
+      </ScrollablePanel>
+      {isMod && <SessionControls pluginApi={pluginApi} intl={intl} />}
     </Styled.Container>
   );
 }

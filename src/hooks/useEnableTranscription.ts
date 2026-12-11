@@ -21,8 +21,8 @@ const intlMessages = defineMessages({
   },
   transcriptionEnabledUnsupported: {
     id: 'live_transcription.notification.enabled.unsupported',
-    description: 'Notification shown when live transcription is enabled but user browser does not support Web Speech API',
-    defaultMessage: 'Real-time transcription has been enabled for the room. However, your browser does not support the Web Speech API and transcription may not work properly.',
+    description: 'Notification shown when live transcription is enabled but the client cannot transcribe the user on this browser or device',
+    defaultMessage: 'Real-time transcription has been enabled for the room. However, your voice can\'t be transcribed on this browser or device.',
   },
   transcriptionPaused: {
     id: 'live_transcription.notification.paused',

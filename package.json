@@ -11,6 +11,7 @@
     "@mui/material": "7.3.1",
     "babel-plugin-syntax-dynamic-import": "^6.18.0",
     "bigbluebutton-html-plugin-sdk": "1.0.0-beta.2",
+    "bowser": "2.12.0",
     "path": "^0.12.7",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",

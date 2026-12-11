@@ -27,7 +27,7 @@
   "panel.content.startButton.tooltip.webspeech": "Beim Starten wird die Transkription für alle Teilnehmer aktiviert, die die ausgewählte Sprache unterstützen.",
   "panel.content.startButton.tooltip.other": "Beim Starten wird die Transkription für alle Teilnehmer aktiviert.",
   "panel.content.localeSelector.autoDetect": "Automatisch erkennen",
-  "panel.content.unsupportedUsers.hint.label": "Die folgenden Teilnehmer haben keine Web Speech API-Unterstützung und können keine Sprachtranskription bereitstellen:",
+  "panel.content.unsupportedUsers.hint.label": "Die Stimme der folgenden Teilnehmer kann in ihrem Browser oder auf ihrem Gerät nicht transkribiert werden:",
   "sidekick.panel.settings.label": "Einstellungen",
   "sidekick.panel.fontSettings.size": "Größe",
   "sidekick.panel.fontSettings.weight": "Fett",
@@ -51,9 +51,9 @@
   "sidekick.panel.showCaptionsToggle.label": "Untertitel anzeigen",
   "sidekick.panel.viewLocaleSelector.label": "Anzeigesprache",
   "live_transcription.notification.enabled": "Die Echtzeit-Transkription wurde für den Raum aktiviert. Öffnen Sie das Transkriptions-Panel in der App-Galerie.",
-  "live_transcription.notification.enabled.unsupported": "Die Echtzeit-Transkription wurde für den Raum aktiviert. Ihr Browser unterstützt jedoch die Web Speech API nicht und Ihre Stimme wird nicht transkribiert.",
+  "live_transcription.notification.enabled.unsupported": "Die Echtzeit-Transkription wurde für den Raum aktiviert. Ihre Stimme kann jedoch in diesem Browser oder auf diesem Gerät nicht transkribiert werden.",
   "live_transcription.notification.paused": "Die Echtzeit-Transkription wurde für den Raum pausiert.",
   "live_transcription.modal.unsupportedUsers.title": "Teilnehmer ohne Web Speech Support",
   "live_transcription.modal.unsupportedUsers.count": "{count, plural, one {# Teilnehmer} other {# Teilnehmer}} verfügt nicht über Web Speech API-Unterstützung",
-  "live_transcription.banner.unsupported": "Web Speech API wird in Ihrem Browser nicht unterstützt. Ihre Stimme wird nicht transkribiert."
+  "live_transcription.banner.unsupported": "Ihre Stimme kann in diesem Browser oder auf diesem Gerät nicht transkribiert werden."
 }

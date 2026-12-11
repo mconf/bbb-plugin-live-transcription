@@ -124,8 +124,8 @@ const intlMessages = defineMessages({
   },
   unsupportedUsersHintLabel: {
     id: 'panel.content.unsupportedUsers.hint.label',
-    description: 'Label for hint showing users without webspeech support',
-    defaultMessage: 'The following participants do not have Web Speech API support and will not be able to provide voice transcription:',
+    description: 'Label for hint listing users the client cannot transcribe on their browser or device',
+    defaultMessage: 'The following participants are on a browser or device that can\'t transcribe their voice:',
   },
 });
 

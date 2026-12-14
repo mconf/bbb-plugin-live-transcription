@@ -4,7 +4,7 @@ import React, {
 } from 'react';
 import * as ReactDOM from 'react-dom/client';
 import { createIntl, createIntlCache, defineMessages } from 'react-intl';
-import { GenericContentSidekickArea } from 'bigbluebutton-html-plugin-sdk';
+import { GenericContentSidekickArea, IntlLocaleUiDataNames } from 'bigbluebutton-html-plugin-sdk';
 import { LiveTranscriptionPluginProps } from '../types';
 import { useLiveTranscriptionStore } from '../../context';
 import {
@@ -47,18 +47,27 @@ const LOCALE_REQUEST_OBJECT = (!process.env.NODE_ENV || process.env.NODE_ENV ===
     },
   } : undefined;
 
+const DEFAULT_UI_LOCALE = { locale: 'en', fallbackLocale: 'en' };
+
 export function LiveTranscriptionPlugin(
   { pluginApi, uuid }: LiveTranscriptionPluginProps,
 ): ReactNode {
   const {
     messages: localeMessages,
-    currentLocale,
+    currentLocale: translationLocale,
     loading: localeMessagesLoading,
   } = pluginApi.useLocaleMessages!(LOCALE_REQUEST_OBJECT);
+  // translationLocale is narrowed to the locales this plugin has translations
+  // for (undefined when none match), so it can't stand for the user's language.
+  const { locale: userLocale } = pluginApi.useUiData!(
+    IntlLocaleUiDataNames.CURRENT_LOCALE,
+    DEFAULT_UI_LOCALE,
+  );
+  const intlLocale = translationLocale ?? DEFAULT_UI_LOCALE.fallbackLocale;
 
   const cache = createIntlCache();
   const intl = (!localeMessagesLoading && localeMessages) ? createIntl({
-    locale: currentLocale,
+    locale: intlLocale,
     messages: localeMessages,
     fallbackOnEmptyString: true,
   }, cache) : null;
@@ -77,16 +86,16 @@ export function LiveTranscriptionPlugin(
   } = currentUser || {};
   const isMod = !currentUserLoading && currentUserData && currentUserData.role === 'MODERATOR';
 
-  const fallbackIntl = intl ?? createIntl({ locale: currentLocale }, createIntlCache());
+  const fallbackIntl = intl ?? createIntl({ locale: intlLocale }, createIntlCache());
   const transcriptionStarted = useEnableTranscription(pluginApi, Boolean(isMod), fallbackIntl);
 
   // Initialize webspeech support broadcast on plugin startup
   useWebspeechSupportBroadcast(pluginApi);
 
   useEffect(() => {
-    pluginLogger.debug('Updating current locale in store', { logCode: 'live_transcription_update_current_locale', extraInfo: { currentLocale } });
-    setCurrentLocale(currentLocale);
-  }, [currentLocale]);
+    pluginLogger.debug('Updating current locale in store', { logCode: 'live_transcription_update_current_locale', extraInfo: { userLocale } });
+    setCurrentLocale(userLocale);
+  }, [userLocale]);
 
   useEffect(() => {
     if (!intl || !requiredFeaturesEnabled) return;
@@ -114,7 +123,7 @@ export function LiveTranscriptionPlugin(
                 initialLocale={
                   // 'auto' is valid only when selecting the input language,
                   // for output (view) language it doesn't make sense.
-                  (activeLocale !== 'auto' && activeLocale) || mostSimilarLanguage(currentLocale, enabledLocales)
+                  (activeLocale !== 'auto' && activeLocale) || mostSimilarLanguage(userLocale, enabledLocales)
                 }
                 intl={intl}
               />
@@ -147,7 +156,7 @@ export function LiveTranscriptionPlugin(
                 locale={
                   // 'auto' is valid only when selecting the input language,
                   // for output (view) language it doesn't make sense.
-                  (activeLocale !== 'auto' && activeLocale) || mostSimilarLanguage(currentLocale, enabledLocales)
+                  (activeLocale !== 'auto' && activeLocale) || mostSimilarLanguage(userLocale, enabledLocales)
                 }
                 intl={intl}
               />
@@ -167,7 +176,7 @@ export function LiveTranscriptionPlugin(
     // recreate everyone's panel (that full remount is what caused the
     // "flash" on every locale switch).
   }, [
-    currentLocale,
+    userLocale,
     localeMessages,
     requiredFeaturesEnabled,
     transcriptionStarted,

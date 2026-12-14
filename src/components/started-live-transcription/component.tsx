@@ -108,8 +108,8 @@ const intlMessages = defineMessages({
   },
   unsupportedHintLabel: {
     id: 'live_transcription.banner.unsupported',
-    description: 'Hint message for users without Web Speech API support',
-    defaultMessage: 'Web Speech API not supported in your browser. Your voice will not be transcribed.',
+    description: 'Hint message for users the client cannot transcribe on this browser or device',
+    defaultMessage: 'Your voice can\'t be transcribed on this browser or device.',
   },
 });
 

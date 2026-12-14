@@ -27,7 +27,7 @@
   "panel.content.startButton.tooltip.webspeech": "Avviando, la trascrizione sarà abilitata per tutti i partecipanti con supporto alla lingua selezionata.",
   "panel.content.startButton.tooltip.other": "Avviando, la trascrizione sarà abilitata per tutti i partecipanti.",
   "panel.content.localeSelector.autoDetect": "Rilevamento automatico",
-  "panel.content.unsupportedUsers.hint.label": "I seguenti partecipanti non dispongono del supporto Web Speech API e non potranno fornire trascrizione vocale:",
+  "panel.content.unsupportedUsers.hint.label": "La voce dei seguenti partecipanti non può essere trascritta sul loro browser o dispositivo:",
   "sidekick.panel.settings.label": "Impostazioni",
   "sidekick.panel.fontSettings.size": "Dimensione",
   "sidekick.panel.fontSettings.weight": "Grassetto",
@@ -51,9 +51,9 @@
   "sidekick.panel.showCaptionsToggle.label": "Mostra sottotitoli",
   "sidekick.panel.viewLocaleSelector.label": "Lingua di visualizzazione",
   "live_transcription.notification.enabled": "La trascrizione in tempo reale è stata abilitata per la stanza. Accedi al pannello di trascrizione nella galleria delle app.",
-  "live_transcription.notification.enabled.unsupported": "La trascrizione in tempo reale è stata abilitata per la stanza. Tuttavia, il tuo browser non supporta l'API Web Speech e la tua voce non sarà trascritta.",
+  "live_transcription.notification.enabled.unsupported": "La trascrizione in tempo reale è stata abilitata per la stanza. Tuttavia, la tua voce non può essere trascritta su questo browser o dispositivo.",
   "live_transcription.notification.paused": "La trascrizione in tempo reale è stata sospesa per la stanza.",
   "live_transcription.modal.unsupportedUsers.title": "Partecipanti senza supporto Web Speech",
   "live_transcription.modal.unsupportedUsers.count": "{count, plural, one {# partecipante} other {# partecipanti}} non dispone del supporto API Web Speech",
-  "live_transcription.banner.unsupported": "Web Speech API non supportato nel tuo browser. La tua voce non sarà trascritta."
+  "live_transcription.banner.unsupported": "La tua voce non può essere trascritta su questo browser o dispositivo."
 }

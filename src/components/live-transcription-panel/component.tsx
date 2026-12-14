@@ -12,11 +12,14 @@ import {
   BBBTypography,
   BBBHint,
   BBBDivider,
+  BBBScrollArea,
+  colorBackgroundLight,
 } from '@bigbluebutton/bbb-ui-components-react';
 import { DataChannelTypes, PluginApi } from 'bigbluebutton-html-plugin-sdk';
 import * as Styled from './styles';
 import { DataChannelResponse } from '../types';
 import { StartedLiveTranscription } from '../started-live-transcription/component';
+import { ScrollablePanel } from '../scrollable-panel/component';
 import { getLocaleName, isGladia, isWebSpeech } from '../../service';
 import { useLiveTranscriptionStore } from '../../context';
 import {
@@ -29,6 +32,7 @@ import {
 import {
   LIVE_TRANSCRIPTION_DATA_CHANNEL_NAME, TRANSCRIPTION_SESSION_STATE, pluginLogger,
 } from '../../index';
+import { space3, unsupportedUsersListMaxHeight } from '../../styles-contants';
 
 function IllustrationSVG(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -179,46 +183,57 @@ export function LiveTranscriptionPanel({
 
   return (
     <Styled.Container>
-      <Styled.Content>
-        <div>
-          <Styled.IllustrationWrapper>
-            { panelImageUrl ? <img src={panelImageUrl} alt="Panel Illustration" /> : <IllustrationSVG /> }
-          </Styled.IllustrationWrapper>
+      <ScrollablePanel>
+        <Styled.Content>
+          <div>
+            <Styled.IllustrationWrapper>
+              { panelImageUrl ? <img src={panelImageUrl} alt="Panel Illustration" /> : <IllustrationSVG /> }
+            </Styled.IllustrationWrapper>
 
-          <BBBTypography variant="header">
-            {intl.formatMessage(intlMessages.title)}
-          </BBBTypography>
-        </div>
+            <BBBTypography variant="header">
+              {intl.formatMessage(intlMessages.title)}
+            </BBBTypography>
+          </div>
 
-        <Styled.PanelDescription variant="text2">
-          {intl.formatMessage(intlMessages.description, {
-            termsLink: (chunks: React.ReactNode) => (
-              <ExternalLink href={termsOfUseUrl}>{chunks}</ExternalLink>
-            ),
-            privacyLink: (chunks: React.ReactNode) => (
-              <ExternalLink href={privacyPolicyUrl}>{chunks}</ExternalLink>
-            ),
-          })}
-        </Styled.PanelDescription>
-      </Styled.Content>
+          <Styled.PanelDescription variant="text2">
+            {intl.formatMessage(intlMessages.description, {
+              termsLink: (chunks: React.ReactNode) => (
+                <ExternalLink href={termsOfUseUrl}>{chunks}</ExternalLink>
+              ),
+              privacyLink: (chunks: React.ReactNode) => (
+                <ExternalLink href={privacyPolicyUrl}>{chunks}</ExternalLink>
+              ),
+            })}
+          </Styled.PanelDescription>
+        </Styled.Content>
+        {isWebSpeech(provider) && unsupportedWebspeechUsers.length > 0 && (
+          <Styled.HintWrapper>
+            <BBBHint
+              label={intl.formatMessage(intlMessages.unsupportedUsersHintLabel)}
+              hideCloseButton
+            >
+              <BBBScrollArea
+                maxHeight={unsupportedUsersListMaxHeight}
+                fadeColor={colorBackgroundLight}
+                paddingTop={space3}
+                paddingBottom={space3}
+              >
+                <Styled.UnsupportedUsersList>
+                  {unsupportedWebspeechUsers.map((user) => (
+                    <Styled.UnsupportedUserItem key={user.userId}>
+                      {user.name || user.userId}
+                    </Styled.UnsupportedUserItem>
+                  ))}
+                </Styled.UnsupportedUsersList>
+              </BBBScrollArea>
+            </BBBHint>
+          </Styled.HintWrapper>
+        )}
+      </ScrollablePanel>
 
       <BBBDivider />
 
       <Styled.Footer>
-        {isWebSpeech(provider) && unsupportedWebspeechUsers.length > 0 && (
-          <BBBHint
-            label={intl.formatMessage(intlMessages.unsupportedUsersHintLabel)}
-            onRequestClose={() => {}}
-          >
-            <Styled.UnsupportedUsersList>
-              {unsupportedWebspeechUsers.map((user) => (
-                <Styled.UnsupportedUserItem key={user.userId}>
-                  {user.name || user.userId}
-                </Styled.UnsupportedUserItem>
-              ))}
-            </Styled.UnsupportedUsersList>
-          </BBBHint>
-        )}
         {enabledLocales && enabledLocales.length > 0 && (
           <BBBSelect
             id="transcription-locale-select"
